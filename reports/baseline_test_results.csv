@@ -1,0 +1,4 @@
+model,pr_auc,roc_auc,f1,precision,recall,balanced_accuracy,tn,fp,fn,tp,fit_time_sec,model_path
+xgboost,0.7985,0.9755,0.5902,0.4696,0.7941,0.8813,1871,61,14,54,3.09,models\xgboost_pipeline.joblib
+random_forest,0.7588,0.9687,0.6228,0.5253,0.7647,0.8702,1885,47,16,52,5.52,models\random_forest_pipeline.joblib
+svm,0.5805,0.9638,0.4552,0.305,0.8971,0.9126,1793,139,7,61,66.67,models\svm_pipeline.joblib

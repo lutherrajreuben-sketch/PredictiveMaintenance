@@ -1,0 +1,372 @@
+{
+  "cv_strategy": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "pipeline_order": [
+    "pre_smote (OrdinalEncoder[Type] + StandardScaler[numerical])",
+    "smotenc (SMOTENC on training fold only, categorical_features=[0])",
+    "post_smote (OneHotEncoder[Type] for SVM only)",
+    "classifier (RandomForest / XGBoost / SVC(probability=True))"
+  ],
+  "cv_results": [
+    {
+      "model": "random_forest",
+      "cv_time_sec": 54.34,
+      "pr_auc_mean": 0.7172,
+      "pr_auc_std": 0.0142,
+      "roc_auc_mean": 0.9662,
+      "roc_auc_std": 0.013,
+      "f1_mean": 0.6245,
+      "f1_std": 0.0121,
+      "precision_mean": 0.5341,
+      "precision_std": 0.0051,
+      "recall_mean": 0.7527,
+      "recall_std": 0.035,
+      "balanced_accuracy_mean": 0.8648,
+      "balanced_accuracy_std": 0.0169
+    },
+    {
+      "model": "xgboost",
+      "cv_time_sec": 29.22,
+      "pr_auc_mean": 0.7625,
+      "pr_auc_std": 0.0214,
+      "roc_auc_mean": 0.9682,
+      "roc_auc_std": 0.0098,
+      "f1_mean": 0.5996,
+      "f1_std": 0.0116,
+      "precision_mean": 0.4779,
+      "precision_std": 0.0217,
+      "recall_mean": 0.8081,
+      "recall_std": 0.0361,
+      "balanced_accuracy_mean": 0.8885,
+      "balanced_accuracy_std": 0.0164
+    },
+    {
+      "model": "svm",
+      "cv_time_sec": 71.75,
+      "pr_auc_mean": 0.6312,
+      "pr_auc_std": 0.0412,
+      "roc_auc_mean": 0.958,
+      "roc_auc_std": 0.0079,
+      "f1_mean": 0.4355,
+      "f1_std": 0.0157,
+      "precision_mean": 0.2912,
+      "precision_std": 0.0118,
+      "recall_mean": 0.8634,
+      "recall_std": 0.0281,
+      "balanced_accuracy_mean": 0.8948,
+      "balanced_accuracy_std": 0.014
+    }
+  ],
+  "test_results": [
+    {
+      "model": "random_forest",
+      "pr_auc": 0.7588,
+      "roc_auc": 0.9687,
+      "f1": 0.6228,
+      "precision": 0.5253,
+      "recall": 0.7647,
+      "balanced_accuracy": 0.8702,
+      "tn": 1885,
+      "fp": 47,
+      "fn": 16,
+      "tp": 52,
+      "fit_time_sec": 5.52,
+      "model_path": "models\\random_forest_pipeline.joblib"
+    },
+    {
+      "model": "xgboost",
+      "pr_auc": 0.7985,
+      "roc_auc": 0.9755,
+      "f1": 0.5902,
+      "precision": 0.4696,
+      "recall": 0.7941,
+      "balanced_accuracy": 0.8813,
+      "tn": 1871,
+      "fp": 61,
+      "fn": 14,
+      "tp": 54,
+      "fit_time_sec": 3.09,
+      "model_path": "models\\xgboost_pipeline.joblib"
+    },
+    {
+      "model": "svm",
+      "pr_auc": 0.5805,
+      "roc_auc": 0.9638,
+      "f1": 0.4552,
+      "precision": 0.305,
+      "recall": 0.8971,
+      "balanced_accuracy": 0.9126,
+      "tn": 1793,
+      "fp": 139,
+      "fn": 7,
+      "tp": 61,
+      "fit_time_sec": 66.67,
+      "model_path": "models\\svm_pipeline.joblib"
+    }
+  ],
+  "details": {
+    "random_forest": {
+      "cv_fold_scores": {
+        "pr_auc": [
+          0.7364,
+          0.701,
+          0.7005,
+          0.7248,
+          0.7231
+        ],
+        "roc_auc": [
+          0.9849,
+          0.9616,
+          0.9519,
+          0.9777,
+          0.9547
+        ],
+        "f1": [
+          0.6269,
+          0.6308,
+          0.626,
+          0.6016,
+          0.637
+        ],
+        "precision": [
+          0.525,
+          0.5395,
+          0.5325,
+          0.5362,
+          0.5375
+        ],
+        "recall": [
+          0.7778,
+          0.7593,
+          0.7593,
+          0.6852,
+          0.7818
+        ],
+        "balanced_accuracy": [
+          0.8766,
+          0.8683,
+          0.868,
+          0.8322,
+          0.8789
+        ]
+      },
+      "test_metrics": {
+        "model": "random_forest",
+        "pr_auc": 0.7588,
+        "roc_auc": 0.9687,
+        "f1": 0.6228,
+        "precision": 0.5253,
+        "recall": 0.7647,
+        "balanced_accuracy": 0.8702,
+        "tn": 1885,
+        "fp": 47,
+        "fn": 16,
+        "tp": 52,
+        "fit_time_sec": 5.52,
+        "model_path": "models\\random_forest_pipeline.joblib"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9915833771699105,
+          "recall": 0.9756728778467909,
+          "f1-score": 0.9835637881554918,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.5252525252525253,
+          "recall": 0.7647058823529411,
+          "f1-score": 0.6227544910179641,
+          "support": 68.0
+        },
+        "accuracy": 0.9685,
+        "macro avg": {
+          "precision": 0.7584179512112179,
+          "recall": 0.870189380099866,
+          "f1-score": 0.8031591395867279,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9757281282047195,
+          "recall": 0.9685,
+          "f1-score": 0.971296272052816,
+          "support": 2000.0
+        }
+      }
+    },
+    "xgboost": {
+      "cv_fold_scores": {
+        "pr_auc": [
+          0.7929,
+          0.7751,
+          0.7342,
+          0.7671,
+          0.7431
+        ],
+        "roc_auc": [
+          0.9836,
+          0.968,
+          0.9539,
+          0.972,
+          0.9637
+        ],
+        "f1": [
+          0.5949,
+          0.6099,
+          0.6069,
+          0.6074,
+          0.5789
+        ],
+        "precision": [
+          0.4519,
+          0.4943,
+          0.4835,
+          0.5062,
+          0.4536
+        ],
+        "recall": [
+          0.8704,
+          0.7963,
+          0.8148,
+          0.7593,
+          0.8
+        ],
+        "balanced_accuracy": [
+          0.9168,
+          0.8839,
+          0.8922,
+          0.8667,
+          0.8828
+        ]
+      },
+      "test_metrics": {
+        "model": "xgboost",
+        "pr_auc": 0.7985,
+        "roc_auc": 0.9755,
+        "f1": 0.5902,
+        "precision": 0.4696,
+        "recall": 0.7941,
+        "balanced_accuracy": 0.8813,
+        "tn": 1871,
+        "fp": 61,
+        "fn": 14,
+        "tp": 54,
+        "fit_time_sec": 3.09,
+        "model_path": "models\\xgboost_pipeline.joblib"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9925729442970822,
+          "recall": 0.9684265010351967,
+          "f1-score": 0.9803510610427036,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.46956521739130436,
+          "recall": 0.7941176470588235,
+          "f1-score": 0.5901639344262295,
+          "support": 68.0
+        },
+        "accuracy": 0.9625,
+        "macro avg": {
+          "precision": 0.7310690808441933,
+          "recall": 0.8812720740470101,
+          "f1-score": 0.7852574977344666,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9747906815822858,
+          "recall": 0.9625,
+          "f1-score": 0.9670846987377436,
+          "support": 2000.0
+        }
+      }
+    },
+    "svm": {
+      "cv_fold_scores": {
+        "pr_auc": [
+          0.6201,
+          0.6928,
+          0.6479,
+          0.6297,
+          0.5657
+        ],
+        "roc_auc": [
+          0.9687,
+          0.9644,
+          0.9474,
+          0.9514,
+          0.9582
+        ],
+        "f1": [
+          0.4234,
+          0.4201,
+          0.4507,
+          0.4251,
+          0.4579
+        ],
+        "precision": [
+          0.2798,
+          0.2788,
+          0.3019,
+          0.2876,
+          0.3082
+        ],
+        "recall": [
+          0.8704,
+          0.8519,
+          0.8889,
+          0.8148,
+          0.8909
+        ],
+        "balanced_accuracy": [
+          0.8961,
+          0.8874,
+          0.9085,
+          0.8722,
+          0.9099
+        ]
+      },
+      "test_metrics": {
+        "model": "svm",
+        "pr_auc": 0.5805,
+        "roc_auc": 0.9638,
+        "f1": 0.4552,
+        "precision": 0.305,
+        "recall": 0.8971,
+        "balanced_accuracy": 0.9126,
+        "tn": 1793,
+        "fp": 139,
+        "fn": 7,
+        "tp": 61,
+        "fit_time_sec": 66.67,
+        "model_path": "models\\svm_pipeline.joblib"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9961111111111111,
+          "recall": 0.9280538302277432,
+          "f1-score": 0.9608788853161844,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.305,
+          "recall": 0.8970588235294118,
+          "f1-score": 0.4552238805970149,
+          "support": 68.0
+        },
+        "accuracy": 0.927,
+        "macro avg": {
+          "precision": 0.6505555555555556,
+          "recall": 0.9125563268785775,
+          "f1-score": 0.7080513829565996,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9726133333333332,
+          "recall": 0.927,
+          "f1-score": 0.9436866151557326,
+          "support": 2000.0
+        }
+      }
+    }
+  }
+}

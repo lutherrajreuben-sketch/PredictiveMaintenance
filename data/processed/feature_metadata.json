@@ -1,0 +1,54 @@
+{
+  "source_zip": "data\\raw\\ai4i+2020+predictive+maintenance+dataset (1).zip",
+  "total_rows": 10000,
+  "total_columns": 14,
+  "id_cols_dropped": [
+    "UDI",
+    "Product ID"
+  ],
+  "leakage_cols_dropped": [
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "target_col": "Machine failure",
+  "feature_cols": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "categorical_cols": [
+    "Type"
+  ],
+  "categorical_feature_indices": [
+    0
+  ],
+  "numerical_cols": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "type_ordinal_order": [
+    "L",
+    "M",
+    "H"
+  ],
+  "split": {
+    "method": "stratified_train_test_split",
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "train_positive_count": 271,
+    "train_positive_rate": 0.033875,
+    "test_positive_count": 68,
+    "test_positive_rate": 0.034
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "generated_at": "2026-12-26T12:49:45+05:30",
+  "dataset": {
+    "source_zip": "data/raw/ai4i+2020+predictive+maintenance+dataset (1).zip",
+    "total_rows": 10000,
+    "target_col": "Machine failure",
+    "categorical_cols": [
+      "Type"
+    ],
+    "numerical_cols": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "dropped_id_cols": [
+      "UDI",
+      "Product ID"
+    ],
+    "dropped_leakage_cols": [
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "split": {
+      "method": "stratified_train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "train_rows": 8000,
+      "test_rows": 2000,
+      "train_positive_count": 271,
+      "train_positive_rate": 0.033875,
+      "test_positive_count": 68,
+      "test_positive_rate": 0.034
+    }
+  },
+  "validation": {
+    "cv_strategy": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "leakage_safe_resampling": "SMOTENC(categorical_features=[0], random_state=42) inside imblearn.pipeline.Pipeline",
+    "primary_metric": "pr_auc",
+    "best_model_by_cv_pr_auc": "xgboost",
+    "best_cv_pr_auc": 0.7625
+  },
+  "pipeline_order": [
+    "pre_smote (OrdinalEncoder[Type] + StandardScaler[numerical])",
+    "smotenc (SMOTENC on training fold only, categorical_features=[0])",
+    "post_smote (OneHotEncoder[Type] for SVM only)",
+    "classifier (RandomForest / XGBoost / SVC(probability=True))"
+  ],
+  "models": {
+    "xgboost": {
+      "model_path": "models/xgboost_pipeline.joblib",
+      "cv_time_sec": 29.22,
+      "fit_time_sec": 3.09,
+      "validation_metrics_cv": {
+        "pr_auc": {
+          "mean": 0.7625,
+          "std": 0.0214,
+          "folds": [
+            0.7929,
+            0.7751,
+            0.7342,
+            0.7671,
+            0.7431
+          ]
+        },
+        "roc_auc": {
+          "mean": 0.9682,
+          "std": 0.0098,
+          "folds": [
+            0.9836,
+            0.968,
+            0.9539,
+            0.972,
+            0.9637
+          ]
+        },
+        "f1": {
+          "mean": 0.5996,
+          "std": 0.0116,
+          "folds": [
+            0.5949,
+            0.6099,
+            0.6069,
+            0.6074,
+            0.5789
+          ]
+        },
+        "precision": {
+          "mean": 0.4779,
+          "std": 0.0217,
+          "folds": [
+            0.4519,
+            0.4943,
+            0.4835,
+            0.5062,
+            0.4536
+          ]
+        },
+        "recall": {
+          "mean": 0.8081,
+          "std": 0.0361,
+          "folds": [
+            0.8704,
+            0.7963,
+            0.8148,
+            0.7593,
+            0.8
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.8885,
+          "std": 0.0164,
+          "folds": [
+            0.9168,
+            0.8839,
+            0.8922,
+            0.8667,
+            0.8828
+          ]
+        }
+      },
+      "held_out_test_metrics": {
+        "pr_auc": 0.7985,
+        "roc_auc": 0.9755,
+        "f1": 0.5902,
+        "precision": 0.4696,
+        "recall": 0.7941,
+        "balanced_accuracy": 0.8813,
+        "confusion_matrix": {
+          "tn": 1871,
+          "fp": 61,
+          "fn": 14,
+          "tp": 54
+        }
+      }
+    },
+    "random_forest": {
+      "model_path": "models/random_forest_pipeline.joblib",
+      "cv_time_sec": 54.34,
+      "fit_time_sec": 5.52,
+      "validation_metrics_cv": {
+        "pr_auc": {
+          "mean": 0.7172,
+          "std": 0.0142,
+          "folds": [
+            0.7364,
+            0.701,
+            0.7005,
+            0.7248,
+            0.7231
+          ]
+        },
+        "roc_auc": {
+          "mean": 0.9662,
+          "std": 0.013,
+          "folds": [
+            0.9849,
+            0.9616,
+            0.9519,
+            0.9777,
+            0.9547
+          ]
+        },
+        "f1": {
+          "mean": 0.6245,
+          "std": 0.0121,
+          "folds": [
+            0.6269,
+            0.6308,
+            0.626,
+            0.6016,
+            0.637
+          ]
+        },
+        "precision": {
+          "mean": 0.5341,
+          "std": 0.0051,
+          "folds": [
+            0.525,
+            0.5395,
+            0.5325,
+            0.5362,
+            0.5375
+          ]
+        },
+        "recall": {
+          "mean": 0.7527,
+          "std": 0.035,
+          "folds": [
+            0.7778,
+            0.7593,
+            0.7593,
+            0.6852,
+            0.7818
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.8648,
+          "std": 0.0169,
+          "folds": [
+            0.8766,
+            0.8683,
+            0.868,
+            0.8322,
+            0.8789
+          ]
+        }
+      },
+      "held_out_test_metrics": {
+        "pr_auc": 0.7588,
+        "roc_auc": 0.9687,
+        "f1": 0.6228,
+        "precision": 0.5253,
+        "recall": 0.7647,
+        "balanced_accuracy": 0.8702,
+        "confusion_matrix": {
+          "tn": 1885,
+          "fp": 47,
+          "fn": 16,
+          "tp": 52
+        }
+      }
+    },
+    "svm": {
+      "model_path": "models/svm_pipeline.joblib",
+      "cv_time_sec": 71.75,
+      "fit_time_sec": 66.67,
+      "validation_metrics_cv": {
+        "pr_auc": {
+          "mean": 0.6312,
+          "std": 0.0412,
+          "folds": [
+            0.6201,
+            0.6928,
+            0.6479,
+            0.6297,
+            0.5657
+          ]
+        },
+        "roc_auc": {
+          "mean": 0.958,
+          "std": 0.0079,
+          "folds": [
+            0.9687,
+            0.9644,
+            0.9474,
+            0.9514,
+            0.9582
+          ]
+        },
+        "f1": {
+          "mean": 0.4355,
+          "std": 0.0157,
+          "folds": [
+            0.4234,
+            0.4201,
+            0.4507,
+            0.4251,
+            0.4579
+          ]
+        },
+        "precision": {
+          "mean": 0.2912,
+          "std": 0.0118,
+          "folds": [
+            0.2798,
+            0.2788,
+            0.3019,
+            0.2876,
+            0.3082
+          ]
+        },
+        "recall": {
+          "mean": 0.8634,
+          "std": 0.0281,
+          "folds": [
+            0.8704,
+            0.8519,
+            0.8889,
+            0.8148,
+            0.8909
+          ]
+        },
+        "balanced_accuracy": {
+          "mean": 0.8948,
+          "std": 0.014,
+          "folds": [
+            0.8961,
+            0.8874,
+            0.9085,
+            0.8722,
+            0.9099
+          ]
+        }
+      },
+      "held_out_test_metrics": {
+        "pr_auc": 0.5805,
+        "roc_auc": 0.9638,
+        "f1": 0.4552,
+        "precision": 0.305,
+        "recall": 0.8971,
+        "balanced_accuracy": 0.9126,
+        "confusion_matrix": {
+          "tn": 1793,
+          "fp": 139,
+          "fn": 7,
+          "tp": 61
+        }
+      }
+    }
+  },
+  "tuned_validation": {
+    "generated_at": "2026-12-26T13:08:34+05:30",
+    "tuning_method": "Optuna TPESampler (leakage-safe inside imblearn.pipeline.Pipeline)",
+    "cv_strategy": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "optimization_metric": "average_precision (PR-AUC)",
+    "secondary_threshold_criteria": [
+      "max OOF F1",
+      "max OOF Recall at Precision >= 0.80"
+    ],
+    "candidates_tuned": [
+      "xgboost",
+      "random_forest"
+    ],
+    "candidate_selection_note": "Selected top 2 models from baseline CV PR-AUC (xgboost=0.7625, random_forest=0.7172) and CV F1 (random_forest=0.6245, xgboost=0.5996); excluded svm (0.6312 PR-AUC, 0.4355 F1).",
+    "best_tuned_model": "xgboost",
+    "best_tuned_model_path": "models/best_tuned_pipeline.joblib",
+    "best_cv_pr_auc": 0.8113,
+    "deltas_vs_baseline": {
+      "xgboost": {
+        "cv_pr_auc_delta": 0.0488,
+        "cv_roc_auc_delta": 0.0059,
+        "cv_f1_delta_at_0_50": 0.0564,
+        "test_pr_auc_delta": 0.016,
+        "test_f1_delta_at_0_50": 0.0765,
+        "test_f1_delta_at_oof_f1_thresh": 0.1598
+      },
+      "random_forest": {
+        "cv_pr_auc_delta": 0.0907,
+        "cv_roc_auc_delta": 0.0113,
+        "cv_f1_delta_at_0_50": 0.1242,
+        "test_pr_auc_delta": 0.0629,
+        "test_f1_delta_at_0_50": 0.1369,
+        "test_f1_delta_at_oof_f1_thresh": 0.1369
+      }
+    },
+    "models": {
+      "xgboost": {
+        "model_path": "models/xgboost_tuned_pipeline.joblib",
+        "trials_csv": "reports/tuning_trials_xgboost.csv",
+        "n_trials": 30,
+        "tuning_time_sec": 246.29,
+        "fit_time_sec": 4.08,
+        "best_params": {
+          "sampling_strategy": 0.5515057452697969,
+          "k_neighbors": 5,
+          "n_estimators": 500,
+          "max_depth": 8,
+          "learning_rate": 0.02919753716369716,
+          "min_child_weight": 7,
+          "subsample": 0.9855785154969805,
+          "colsample_bytree": 0.9287415066412178,
+          "gamma": 1.1971154398597927,
+          "reg_alpha": 0.044942139097793606,
+          "reg_lambda": 0.004551020059440379
+        },
+        "validation_metrics_cv": {
+          "pr_auc": {
+            "mean": 0.8113,
+            "std": 0.0331,
+            "folds": [
+              0.8675,
+              0.803,
+              0.7637,
+              0.8104,
+              0.812
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9741,
+            "std": 0.0118,
+            "folds": [
+              0.9917,
+              0.9727,
+              0.9548,
+              0.9778,
+              0.9733
+            ]
+          },
+          "f1": {
+            "mean": 0.656,
+            "std": 0.0378,
+            "folds": [
+              0.7299,
+              0.6316,
+              0.6286,
+              0.6519,
+              0.6383
+            ]
+          },
+          "precision": {
+            "mean": 0.5424,
+            "std": 0.0317,
+            "folds": [
+              0.6024,
+              0.5316,
+              0.5116,
+              0.5432,
+              0.5233
+            ]
+          },
+          "recall": {
+            "mean": 0.8303,
+            "std": 0.0501,
+            "folds": [
+              0.9259,
+              0.7778,
+              0.8148,
+              0.8148,
+              0.8182
+            ]
+          },
+          "balanced_accuracy": {
+            "mean": 0.9029,
+            "std": 0.0257,
+            "folds": [
+              0.9523,
+              0.8769,
+              0.8938,
+              0.8954,
+              0.8958
+            ]
+          }
+        },
+        "oof_pr_auc": 0.8071,
+        "oof_threshold_selection": {
+          "best_f1_threshold": 0.7949,
+          "oof_best_f1": 0.7557,
+          "oof_precision_at_best_f1": 0.7826,
+          "oof_recall_at_best_f1": 0.7306,
+          "recall_at_target_precision": {
+            "target_precision": 0.8,
+            "threshold": 0.8391,
+            "oof_precision": 0.8,
+            "oof_recall": 0.6937,
+            "oof_f1": 0.7431
+          }
+        },
+        "held_out_test_metrics_at_0_50": {
+          "threshold": 0.5,
+          "pr_auc": 0.8145,
+          "roc_auc": 0.9727,
+          "f1": 0.6667,
+          "precision": 0.567,
+          "recall": 0.8088,
+          "balanced_accuracy": 0.8935,
+          "confusion_matrix": {
+            "tn": 1890,
+            "fp": 42,
+            "fn": 13,
+            "tp": 55
+          }
+        },
+        "held_out_test_metrics_at_oof_f1_threshold": {
+          "threshold": 0.7949,
+          "pr_auc": 0.8145,
+          "roc_auc": 0.9727,
+          "f1": 0.75,
+          "precision": 0.8,
+          "recall": 0.7059,
+          "balanced_accuracy": 0.8498,
+          "confusion_matrix": {
+            "tn": 1920,
+            "fp": 12,
+            "fn": 20,
+            "tp": 48
+          }
+        },
+        "held_out_test_metrics_at_target_precision": {
+          "threshold": 0.8391,
+          "pr_auc": 0.8145,
+          "roc_auc": 0.9727,
+          "f1": 0.7742,
+          "precision": 0.8571,
+          "recall": 0.7059,
+          "balanced_accuracy": 0.8509,
+          "confusion_matrix": {
+            "tn": 1924,
+            "fp": 8,
+            "fn": 20,
+            "tp": 48
+          }
+        }
+      },
+      "random_forest": {
+        "model_path": "models/random_forest_tuned_pipeline.joblib",
+        "trials_csv": "reports/tuning_trials_random_forest.csv",
+        "n_trials": 25,
+        "tuning_time_sec": 328.97,
+        "fit_time_sec": 2.58,
+        "best_params": {
+          "sampling_strategy": 0.10600642558305079,
+          "k_neighbors": 5,
+          "n_estimators": 600,
+          "max_depth": 12,
+          "min_samples_split": 6,
+          "min_samples_leaf": 3,
+          "max_features": 0.7
+        },
+        "validation_metrics_cv": {
+          "pr_auc": {
+            "mean": 0.8079,
+            "std": 0.0448,
+            "folds": [
+              0.887,
+              0.8013,
+              0.7527,
+              0.7827,
+              0.8161
+            ]
+          },
+          "roc_auc": {
+            "mean": 0.9775,
+            "std": 0.0105,
+            "folds": [
+              0.9918,
+              0.9777,
+              0.9595,
+              0.9821,
+              0.9761
+            ]
+          },
+          "f1": {
+            "mean": 0.7487,
+            "std": 0.0382,
+            "folds": [
+              0.8113,
+              0.7525,
+              0.713,
+              0.7048,
+              0.7619
+            ]
+          },
+          "precision": {
+            "mean": 0.7666,
+            "std": 0.0585,
+            "folds": [
+              0.8269,
+              0.8085,
+              0.6721,
+              0.7255,
+              0.8
+            ]
+          },
+          "recall": {
+            "mean": 0.7343,
+            "std": 0.0397,
+            "folds": [
+              0.7963,
+              0.7037,
+              0.7593,
+              0.6852,
+              0.7273
+            ]
+          },
+          "balanced_accuracy": {
+            "mean": 0.8632,
+            "std": 0.0198,
+            "folds": [
+              0.8952,
+              0.8489,
+              0.8732,
+              0.8381,
+              0.8604
+            ]
+          }
+        },
+        "oof_pr_auc": 0.8034,
+        "oof_threshold_selection": {
+          "best_f1_threshold": 0.504,
+          "oof_best_f1": 0.7481,
+          "oof_precision_at_best_f1": 0.7625,
+          "oof_recall_at_best_f1": 0.7343,
+          "recall_at_target_precision": {
+            "target_precision": 0.8,
+            "threshold": 0.56,
+            "oof_precision": 0.8026,
+            "oof_recall": 0.69,
+            "oof_f1": 0.7421
+          }
+        },
+        "held_out_test_metrics_at_0_50": {
+          "threshold": 0.5,
+          "pr_auc": 0.8217,
+          "roc_auc": 0.9743,
+          "f1": 0.7597,
+          "precision": 0.8033,
+          "recall": 0.7206,
+          "balanced_accuracy": 0.8572,
+          "confusion_matrix": {
+            "tn": 1920,
+            "fp": 12,
+            "fn": 19,
+            "tp": 49
+          }
+        },
+        "held_out_test_metrics_at_oof_f1_threshold": {
+          "threshold": 0.504,
+          "pr_auc": 0.8217,
+          "roc_auc": 0.9743,
+          "f1": 0.7597,
+          "precision": 0.8033,
+          "recall": 0.7206,
+          "balanced_accuracy": 0.8572,
+          "confusion_matrix": {
+            "tn": 1920,
+            "fp": 12,
+            "fn": 19,
+            "tp": 49
+          }
+        },
+        "held_out_test_metrics_at_target_precision": {
+          "threshold": 0.56,
+          "pr_auc": 0.8217,
+          "roc_auc": 0.9743,
+          "f1": 0.784,
+          "precision": 0.8596,
+          "recall": 0.7206,
+          "balanced_accuracy": 0.8582,
+          "confusion_matrix": {
+            "tn": 1924,
+            "fp": 8,
+            "fn": 19,
+            "tp": 49
+          }
+        }
+      }
+    }
+  }
+}
