@@ -22,3 +22,6 @@ tqdm==4.70.2
 typing_extensions==4.16.0
 tzdata==2026.6
 xgboost==3.5.0
+streamlit==1.69.0
+plotly==7.3.0
+
