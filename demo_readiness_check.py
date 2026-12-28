@@ -5,7 +5,7 @@ import pathlib
 import warnings
 from streamlit.testing.v1 import AppTest
 
-ROOT = pathlib.Path(r"E:\predictive_maintenance")
+ROOT = pathlib.Path(__file__).resolve().parent
 APP_PATH = str(ROOT / "app.py")
 
 PAGES = [
